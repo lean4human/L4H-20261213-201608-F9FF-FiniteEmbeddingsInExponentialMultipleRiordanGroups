@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case ℓ equal to two is included. Groups of order one belong to the quantified finite domain.",
+      "clause": "domain",
+      "conclusion": "Under those assumptions the target asks for the embedding classification for H in the group determined by that ℓ.",
+      "definitions": "The complex coefficient field is fixed by PowerSeries ℂ in HeRiordanSymbols, and the family in Fin ℓ has exactly the required residue slots.",
+      "dependencies": "The opening of Section 4 on page 15 and Question 6.2 on page 27 give the scope. The target uses the ordinary Lean Finite predicate on the group carrier.",
+      "hypotheses": "The bound on ℓ is the Section 4 convention, and the words finite groups supply the inner Group and Finite assumptions on H.",
+      "nonvacuity": "The residue bound is realized by two blocks, and a one-element group realizes the inner group and finiteness hypotheses.",
+      "quantifiers": "For each natural ℓ at least two, the target ranges over every H in its universe equipped with a group structure and a Finite instance.",
+      "scope_and_credit": "The complex field and residue bound follow He’s question and conventions. The frozen classification addresses the last interrogative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At column index k equal to zero the formula recovers the multiplier, and at k equal to one division by this unit determines the substitution from the next column. If n is less than k the coefficient vanishes.",
+      "clause": "weighted-residue-blocks",
+      "conclusion": "The array is determined by its tuple of compressions. Theorem 4.2 reconstructs the unique array from the common substitution and valid block multipliers.",
+      "definitions": "The target stores one F and ℓ multipliers G_r. Proposition 4.1 identifies each weighted block entry with the coefficient of G_r times F to the k, scaled by the ratio of the row and column factorials.",
+      "dependencies": "Page 16, Proposition 4.1 and its equation 28 give periodicity and the exponential weights. Theorem 4.2 gives the correspondence of group carriers.",
+      "hypotheses": "A same-residue block uses weights (ℓn+r)! that are nonzero over the complex numbers. Distinct residues give zero entries by periodicity.",
+      "nonvacuity": "Taking F equal to X and all G_r equal to one gives each weighted block the identity entries, since the only surviving coefficients have n equal to k.",
+      "quantifiers": "The tuple is indexed by every residue r in Fin ℓ, and the source matrix entry formula ranges over all natural n and k in each block.",
+      "scope_and_credit": "The factorials and the fibre product are He’s description of the exponential matrix group. The symbol encoding retains that group through his isomorphism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The multiplier may be a nonzero constant series and the substitution may be exactly linear. A zero multiplier constant or a vanishing slope fails validity.",
+      "clause": "valid-symbols",
+      "conclusion": "A tuple satisfying these three predicates gives exactly a tuple of generalized Riordan symbols lying over one point of the Lagrange group.",
+      "definitions": "The first two predicates say F has zero constant coefficient and a nonzero linear coefficient. The last says every G_r has nonzero constant coefficient.",
+      "dependencies": "The conditions before Proposition 4.1 and the converse in Theorem 4.2 on page 16 supply the formal-series validity tests.",
+      "hypotheses": "Over the complex field a nonzero constant coefficient makes a multiplier invertible, and the two substitution tests make F invertible under formal composition.",
+      "nonvacuity": "The unit symbols with F equal to X meet every predicate. A nonzero scalar multiple of X also meets the substitution predicates.",
+      "quantifiers": "There is a single substitution for the whole tuple, and the final validity condition ranges over every block multiplier.",
+      "scope_and_credit": "These are the conditions on He’s compression coordinates. The Lean encoding uses r for the multiplier index and shares the entire substitution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the sum includes only j equal to zero. Degree one uses both j equal to zero and j equal to one, with the former contributing zero in positive degree.",
+      "clause": "composition-and-identity",
+      "conclusion": "The blockwise formula preserves the common substitution, and the weighted block correspondence respects this product and the identity.",
+      "definitions": "The first factor supplies the inner series F. The product has substitution J composed with F and rth multiplier G_r times B_r composed with F. The identity uses X and constant one multipliers.",
+      "dependencies": "Equation 4 gives the product of generalized Riordan symbols. Theorem 4.2 and Corollary 4.3 transfer the same composition order to exponential multiple arrays.",
+      "hypotheses": "Since F has zero constant coefficient, powers F to j for j greater than n contribute zero in degree n. This justifies the finite coefficient sum in the Lean definition.",
+      "nonvacuity": "The identity tuple acts on either side as the identity because substitution into X leaves the appropriate series unchanged and the multiplier is one.",
+      "quantifiers": "The product acts on any two valid tuples and every residue. The substitution definition computes the coefficient for every natural degree n.",
+      "scope_and_credit": "The operation agrees with He’s matrix product convention. The finite coefficient sum implements formal substitution in the frozen Lean definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity condition is imposed explicitly. Preservation of inverses follows from preservation of identity and multiplication into the group.",
+      "clause": "embedding",
+      "conclusion": "Mapping the encoded array associated with each valid image gives an embedding into the exponential matrix group, and an embedding into the group can likewise be read in symbols.",
+      "definitions": "The definition requires injectivity, valid symbols in the image, identity preservation and multiplication preservation. Under Theorem 4.2 these give the data of an injective group homomorphism.",
+      "dependencies": "Theorem 4.2 identifies the matrix group and the valid symbol group with the same identity and product. Question 6.2 supplies the word embed.",
+      "hypotheses": "The instance Group H provides the identity and multiplication in the source. Each image tuple has the common substitution and invertibility specified by validity.",
+      "nonvacuity": "The group with one element admits an injective identity-preserving map to the identity tuple, and its only multiplication relation holds there.",
+      "quantifiers": "An embedding witness is a single function from H. Validity is tested for every element, and preservation of multiplication is tested for every pair.",
+      "scope_and_credit": "This clause encodes the embedding of an abstract finite group asked for in He’s third subquestion of Question 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank equal to ℓ plus one satisfies the bound, rank above it fails the criterion, and the trivial group has rank zero.",
+      "clause": "classification",
+      "conclusion": "The forward implication requires both commutativity and the rank bound of any embeddable group. The reverse implication gives an embedding whenever both requirements hold.",
+      "definitions": "Group.rank is the minimum number of group generators for the finite group. The pairwise multiplication equation is the abelian condition.",
+      "dependencies": "The mathematical source is the final interrogative on page 27. The registered prior solution is the fifth conjunct of RiordanPaper.question6_2 at the pinned revision.",
+      "hypotheses": "Finiteness and the group structure are assumptions on H. Abelianity and the rank bound are the two requirements on the right-hand side.",
+      "nonvacuity": "At any permitted ℓ, independent constant signs in the blocks and a sign in the linear substitution give a group of elementary abelian rank ℓ plus one.",
+      "quantifiers": "For every ℓ at least two and every finite group H, the equivalence tests commutativity universally on pairs of elements and compares Group.rank H with ℓ plus one.",
+      "scope_and_credit": "He posed the classification question. The pinned Trureturing result supplies the stated equivalence for the exponential matrix group and is credited as the prior solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "65c64d8f3187fd9825af65af9c68007080d200682cc75c79a388ef42910738c5",
+  "repository": "lean4human/L4H-20261213-201608-F9FF-FiniteEmbeddingsInExponentialMultipleRiordanGroups",
+  "reviewer_operation": "site-review-fL4VGrYXQDKbpWmvippk2V7eKvw8h9ukhDsIPmPByKE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed first version of Tian-Xiao He’s paper asks “Which finite groups embed in EMRℓ ?” across lines 1713–1714 on printed page 27. Its opening sentence gives the complex field, and the Section 4 convention on page 15 gives ℓ at least two. Proposition 4.1 and Theorem 4.2 on page 16 identify the compressed blocks and their common substitution, and equation 4 and Corollary 4.3 give the product. Theorem 4.6 on pages 18–19 connects the question to split extensions. Theorem 4.9 on page 19 gives a finite-power criterion for individual arrays. The frozen formulation quantifies over all finite groups and supplies a necessary and sufficient condition for precisely the embedding question. The registered proposal attributes the question and fiber product to He and the classification to the pinned Lean prior solution.",
+  "source_digest": "1c80471f1183efb012317c9112e931569963781f7c3d2923101b35ef2e9a582c",
+  "target_id": "proposition"
+}

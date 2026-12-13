@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work over $\\mathbb C$ and let $\\ell\\ge 2$ be an integer. An element of $\\mathrm{EMR}_{\\ell}$ has a block for each residue $0\\le r<\\ell$, with row and column indices $\\ell n+r$ and $\\ell k+r$ for $n,k\\ge 0$.",
+      "id": "domain",
+      "lean_fragment": "∀ ℓ : ℕ, 2 ≤ ℓ →\n    ∀ (H : Type u) [Group H] [Finite H],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An element of $\\mathrm{EMR}_{\\ell}$ has a block for each residue $0\\le r<\\ell$, with row and column indices $\\ell n+r$ and $\\ell k+r$ for $n,k\\ge 0$. The weights in block $r$ are $w_{r,n}=(\\ell n+r)!$. In the symbol coordinates of Theorem 4.2, block $r$ has symbols $(G_r,F)$ and its entry at these indices is\n$$\n\\frac{w_{r,n}}{w_{r,k}}[x^n]\\bigl(G_r(x)F(x)^k\\bigr).\n$$\nEntries between distinct residue classes are zero.",
+      "id": "weighted-residue-blocks",
+      "lean_fragment": "abbrev HeRiordanSymbols (ℓ : ℕ) := PowerSeries ℂ × (Fin ℓ → PowerSeries ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formal series satisfy $G_r(0)\\ne 0$ for every $r$, $F(0)=0$, and $[x]F(x)\\ne 0$. All blocks share the substitution series $F$.",
+      "id": "valid-symbols",
+      "lean_fragment": "def heRiordanValid {ℓ : ℕ} (D : HeRiordanSymbols ℓ) : Prop :=\n  D.1.constantCoeff = 0 ∧ D.1.coeff 1 ≠ 0 ∧ ∀ r, (D.2 r).constantCoeff ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All blocks share the substitution series $F$. Multiplication in each block is $(G,F)(B,J)=(G\\,B(F),J(F))$.",
+      "id": "composition-and-identity",
+      "lean_fragment": "noncomputable def heRiordanSubstitute (F H : PowerSeries ℂ) : PowerSeries ℂ :=\n  PowerSeries.mk fun n =>\n    (Finset.range (n + 1)).sum fun j => H.coeff j * (F ^ j).coeff n\n\nnoncomputable def heRiordanMul {ℓ : ℕ} (D E : HeRiordanSymbols ℓ) :\n    HeRiordanSymbols ℓ :=\n  (heRiordanSubstitute D.1 E.1, fun r => D.2 r * heRiordanSubstitute D.1 (E.2 r))\n\nnoncomputable def heRiordanOne (ℓ : ℕ) : HeRiordanSymbols ℓ :=\n  (X, fun _ => 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a finite group $H$ admits an injective group homomorphism into $\\mathrm{EMR}_{\\ell}$ if and only if $H$ is abelian and $\\operatorname{rank}(H)\\le \\ell+1$.",
+      "id": "embedding",
+      "lean_fragment": "def heRiordanFiniteEmbedding {ℓ : ℕ} (H : Type u) [Group H] : Prop :=\n  ∃ f : H → HeRiordanSymbols ℓ, Function.Injective f ∧\n    (∀ a, heRiordanValid (f a)) ∧ f 1 = heRiordanOne ℓ ∧\n    ∀ a b, f (a * b) = heRiordanMul (f a) (f b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a finite group $H$ admits an injective group homomorphism into $\\mathrm{EMR}_{\\ell}$ if and only if $H$ is abelian and $\\operatorname{rank}(H)\\le \\ell+1$. Here $\\operatorname{rank}(H)$ is the minimum size of a generating set of $H$.",
+      "id": "classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ℓ : ℕ, 2 ≤ ℓ →\n    ∀ (H : Type u) [Group H] [Finite H],\n      heRiordanFiniteEmbedding (ℓ := ℓ) H ↔\n        (∀ a b : H, a * b = b * a) ∧ Group.rank H ≤ ℓ + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-af9af1c512c003ab500ede6428de8fec552af193",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement gives a criterion in both directions. A finite group embeds exactly when it is abelian and its minimum number of generators is at most one more than the number of residue blocks.",
+      "credit": "Tian-Xiao He posed the finite subgroup embedding question and proved the fiber product description of the exponential multiple Riordan group. The Trureturing contributors proved the finite group classification in Lean.",
+      "motivation": "The exponential array has one weighted block for each residue and all blocks share a substitution series. He asks which finite abstract groups occur as subgroups of this group.",
+      "statement": "Prove that a finite group $H$ admits an injective group homomorphism into $\\mathrm{EMR}_{\\ell}$ if and only if $H$ is abelian and $\\operatorname{rank}(H)\\le \\ell+1$. Here $\\operatorname{rank}(H)$ is the minimum size of a generating set of $H$.",
+      "title": "Finite groups that embed in exponential multiple Riordan groups"
+    },
+    "zh": {
+      "contribution": "冻结题面给出嵌入的充要条件。有限群必须是阿贝尔群，且其最小生成元个数至多为剩余类块数加一。",
+      "credit": "Tian-Xiao He 提出有限群嵌入问题并证明指数多重 Riordan 群的纤维积描述。Trureturing 贡献者在 Lean 中证明有限群分类。",
+      "motivation": "指数多重 Riordan 阵列按剩余类分成带权块，各块共用一个代换级数。Tian-Xiao He 问哪些抽象有限群可实现为该群的子群。",
+      "statement": "证明有限群 $H$ 存在到 $\\mathrm{EMR}_{\\ell}$ 的单射群同态，当且仅当 $H$ 是阿贝尔群且 $\\operatorname{rank}(H)\\le \\ell+1$。其中 $\\operatorname{rank}(H)$ 是 $H$ 的生成集的最小大小。",
+      "title": "可嵌入指数多重 Riordan 群的有限群分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-201608-F9FF-FiniteEmbeddingsInExponentialMultipleRiordanGroups",
+  "review_scope": {
+    "boundary_cases": "The original multiple-group range starts at two residues, including the exponential double case with bound three. The trivial group has rank zero and maps to the identity. Equality in the generator bound is allowed. For a fixed block the exponential weights are nonzero, including the row and column of degree zero.",
+    "correspondence": {
+      "conclusion": "The quantified equivalence characterizes existence of an injective homomorphism into the exponential array group by elementwise commutativity together with the non-strict upper bound of ℓ plus one on the minimum number of group generators.",
+      "correspondence": "The weighted block construction identifies valid symbols with exponential arrays by Proposition 4.1 and Theorem 4.2. The identity and product in the target agree under this identification, so existence of a valid injective identity-preserving and multiplicative map is exactly existence of an embedding into the matrix group.",
+      "definitions": "Proposition 4.1 and Theorem 4.2 on page 16 identify the array with all its weighted residue blocks, with one common substitution and an arbitrary unit multiplier in each block. The target stores the substitution first and the family of multipliers second.",
+      "hypotheses": "The outer quantifier ranges over natural numbers ℓ with 2 ≤ ℓ. The inner quantifier ranges over every group H in the universe of the target with the Finite typeclass. Complex formal power series are the only coefficients used by the symbol definitions.",
+      "reviewer": "site-review-fL4VGrYXQDKbpWmvippk2V7eKvw8h9ukhDsIPmPByKE",
+      "scope": "The last interrogative of Question 6.2 is a self-contained finite group embedding classification. The preceding asks concern conjugacy and compression classes and have their own scope. He supplies the question and structural results. The pinned Trureturing theorem supplies the classification cited as a prior solution.",
+      "source_statement": "On printed page 27, Question 6.2 asks “Which finite groups embed in EMRℓ ?” across text lines 1713–1714. The opening of the question sets the complex base field. Section 4 starts on page 15 by taking ℓ at least two."
+    },
+    "dependencies": "Section 4, Proposition 4.1, Theorem 4.2 and the product rule in equation 4 and Corollary 4.3 identify the carrier and operations. Theorem 4.6 starts on page 18 and its discussion continues on page 19. Theorem 4.9 on page 19 concerns powers of single elements. The source match is determined by the frozen question and its definitions.",
+    "domains": "The target uses natural block counts and natural row and column indices, Fin ℓ for the residues, complex formal power series, and arbitrary finite groups. The finite group structure carries its own identity and multiplication.",
+    "nonvacuity": "For every permitted ℓ, the common substitution X with all block multipliers equal to one gives the identity array. The trivial group embeds, and a cyclic group of order two embeds by changing the constant sign in one block with the common substitution held at X.",
+    "preparer": "site-publication-af9af1c512c003ab500ede6428de8fec552af193",
+    "reviewer": "site-review-fL4VGrYXQDKbpWmvippk2V7eKvw8h9ukhDsIPmPByKE",
+    "source_sha256": "1c80471f1183efb012317c9112e931569963781f7c3d2923101b35ef2e9a582c",
+    "target_digest": "54a82918ddc78e8dd53c520e6e87846345b1dbf1b37db8aee95a8016ab794a9d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tian-Xiao He"
+    ],
+    "locator": "Page 27, Section 6, Question 6.2, third subquestion on finite group embeddings.",
+    "path": "README.md",
+    "prior_credit": "Tian-Xiao He posed the embedding question and proved the fiber-product description of the group. The Trureturing contributors proved the complete finite group classification in Lean.",
+    "revision": "af9af1c512c003ab500ede6428de8fec552af193",
+    "sha256": "1c80471f1183efb012317c9112e931569963781f7c3d2923101b35ef2e9a582c"
+  },
+  "source_digest": "1c80471f1183efb012317c9112e931569963781f7c3d2923101b35ef2e9a582c",
+  "sources": {
+    "README.md": {
+      "sha256": "1c80471f1183efb012317c9112e931569963781f7c3d2923101b35ef2e9a582c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nuniverse u\n\nabbrev HeRiordanSymbols (ℓ : ℕ) := PowerSeries ℂ × (Fin ℓ → PowerSeries ℂ)\n\ndef heRiordanValid {ℓ : ℕ} (D : HeRiordanSymbols ℓ) : Prop :=\n  D.1.constantCoeff = 0 ∧ D.1.coeff 1 ≠ 0 ∧ ∀ r, (D.2 r).constantCoeff ≠ 0\n\nnoncomputable def heRiordanSubstitute (F H : PowerSeries ℂ) : PowerSeries ℂ :=\n  PowerSeries.mk fun n =>\n    (Finset.range (n + 1)).sum fun j => H.coeff j * (F ^ j).coeff n\n\nnoncomputable def heRiordanMul {ℓ : ℕ} (D E : HeRiordanSymbols ℓ) :\n    HeRiordanSymbols ℓ :=\n  (heRiordanSubstitute D.1 E.1, fun r => D.2 r * heRiordanSubstitute D.1 (E.2 r))\n\nnoncomputable def heRiordanOne (ℓ : ℕ) : HeRiordanSymbols ℓ :=\n  (X, fun _ => 1)\n\ndef heRiordanFiniteEmbedding {ℓ : ℕ} (H : Type u) [Group H] : Prop :=\n  ∃ f : H → HeRiordanSymbols ℓ, Function.Injective f ∧\n    (∀ a, heRiordanValid (f a)) ∧ f 1 = heRiordanOne ℓ ∧\n    ∀ a b, f (a * b) = heRiordanMul (f a) (f b)\n\n/-- Finite groups embedding in the exponential multiple Riordan group over the complex numbers. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ℓ : ℕ, 2 ≤ ℓ →\n    ∀ (H : Type u) [Group H] [Finite H],\n      heRiordanFiniteEmbedding (ℓ := ℓ) H ↔\n        (∀ a b : H, a * b = b * a) ∧ Group.rank H ≤ ℓ + 1\n",
+    "state": "preparing",
+    "target_digest": "54a82918ddc78e8dd53c520e6e87846345b1dbf1b37db8aee95a8016ab794a9d"
+  },
+  "target_id": "proposition"
+}
