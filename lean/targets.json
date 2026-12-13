@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-201608-F9FF-FiniteEmbeddingsInExponentialMultipleRiordanGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "54a82918ddc78e8dd53c520e6e87846345b1dbf1b37db8aee95a8016ab794a9d",
+      "source": {
+        "revision": "af9af1c512c003ab500ede6428de8fec552af193",
+        "path": "README.md",
+        "sha256": "1c80471f1183efb012317c9112e931569963781f7c3d2923101b35ef2e9a582c",
+        "authors": [
+          "Tian-Xiao He"
+        ],
+        "locator": "Page 27, Section 6, Question 6.2, third subquestion on finite group embeddings.",
+        "prior_credit": "Tian-Xiao He posed the embedding question and proved the fiber-product description of the group. The Trureturing contributors proved the complete finite group classification in Lean."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that a finite group $H$ admits an injective group homomorphism into $\\mathrm{EMR}_{\\ell}$ if and only if $H$ is abelian and $\\operatorname{rank}(H)\\le \\ell+1$. Here $\\operatorname{rank}(H)$ is the minimum size of a generating set of $H$.",
+          "title": "Finite groups that embed in exponential multiple Riordan groups",
+          "value": "Commutativity and the minimum number of generators determine whether a finite group occurs as a subgroup of the given exponential multiple Riordan group."
+        },
+        "zh": {
+          "statement": "证明有限群 $H$ 存在到 $\\mathrm{EMR}_{\\ell}$ 的单射群同态，当且仅当 $H$ 是阿贝尔群且 $\\operatorname{rank}(H)\\le \\ell+1$。其中 $\\operatorname{rank}(H)$ 是 $H$ 的生成集的最小大小。",
+          "title": "可嵌入指数多重 Riordan 群的有限群分类",
+          "value": "交换性和最小生成元个数决定给定的指数多重 Riordan 群是否含有与该有限群同构的子群。"
+        }
+      }
+    }
+  }
 }
