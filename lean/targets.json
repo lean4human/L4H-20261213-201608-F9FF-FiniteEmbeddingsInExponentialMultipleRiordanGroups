@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "54a82918ddc78e8dd53c520e6e87846345b1dbf1b37db8aee95a8016ab794a9d",
-      "source": {
-        "revision": "af9af1c512c003ab500ede6428de8fec552af193",
-        "path": "README.md",
-        "sha256": "1c80471f1183efb012317c9112e931569963781f7c3d2923101b35ef2e9a582c",
-        "authors": [
-          "Tian-Xiao He"
-        ],
-        "locator": "Page 27, Section 6, Question 6.2, third subquestion on finite group embeddings.",
-        "prior_credit": "Tian-Xiao He posed the embedding question and proved the fiber-product description of the group. The Trureturing contributors proved the complete finite group classification in Lean."
-      },
       "reading": {
         "en": {
           "statement": "Prove that a finite group $H$ admits an injective group homomorphism into $\\mathrm{EMR}_{\\ell}$ if and only if $H$ is abelian and $\\operatorname{rank}(H)\\le \\ell+1$. Here $\\operatorname{rank}(H)$ is the minimum size of a generating set of $H$.",
@@ -35,7 +23,43 @@
           "title": "可嵌入指数多重 Riordan 群的有限群分类",
           "value": "交换性和最小生成元个数决定给定的指数多重 Riordan 群是否含有与该有限群同构的子群。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The original multiple-group range starts at two residues, including the exponential double case with bound three. The trivial group has rank zero and maps to the identity. Equality in the generator bound is allowed. For a fixed block the exponential weights are nonzero, including the row and column of degree zero.",
+        "correspondence": {
+          "conclusion": "The quantified equivalence characterizes existence of an injective homomorphism into the exponential array group by elementwise commutativity together with the non-strict upper bound of ℓ plus one on the minimum number of group generators.",
+          "correspondence": "The weighted block construction identifies valid symbols with exponential arrays by Proposition 4.1 and Theorem 4.2. The identity and product in the target agree under this identification, so existence of a valid injective identity-preserving and multiplicative map is exactly existence of an embedding into the matrix group.",
+          "definitions": "Proposition 4.1 and Theorem 4.2 on page 16 identify the array with all its weighted residue blocks, with one common substitution and an arbitrary unit multiplier in each block. The target stores the substitution first and the family of multipliers second.",
+          "hypotheses": "The outer quantifier ranges over natural numbers ℓ with 2 ≤ ℓ. The inner quantifier ranges over every group H in the universe of the target with the Finite typeclass. Complex formal power series are the only coefficients used by the symbol definitions.",
+          "reviewer": "site-review-fL4VGrYXQDKbpWmvippk2V7eKvw8h9ukhDsIPmPByKE",
+          "scope": "The last interrogative of Question 6.2 is a self-contained finite group embedding classification. The preceding asks concern conjugacy and compression classes and have their own scope. He supplies the question and structural results. The pinned Trureturing theorem supplies the classification cited as a prior solution.",
+          "source_statement": "On printed page 27, Question 6.2 asks “Which finite groups embed in EMRℓ ?” across text lines 1713–1714. The opening of the question sets the complex base field. Section 4 starts on page 15 by taking ℓ at least two."
+        },
+        "dependencies": "Section 4, Proposition 4.1, Theorem 4.2 and the product rule in equation 4 and Corollary 4.3 identify the carrier and operations. Theorem 4.6 starts on page 18 and its discussion continues on page 19. Theorem 4.9 on page 19 concerns powers of single elements. The source match is determined by the frozen question and its definitions.",
+        "domains": "The target uses natural block counts and natural row and column indices, Fin ℓ for the residues, complex formal power series, and arbitrary finite groups. The finite group structure carries its own identity and multiplication.",
+        "evidence": {
+          "audit_sha256": "f0d64a86552b308d73aa04cff498508dd57489a698500b070c6b2aadf2a8855f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "65c64d8f3187fd9825af65af9c68007080d200682cc75c79a388ef42910738c5"
+        },
+        "nonvacuity": "For every permitted ℓ, the common substitution X with all block multipliers equal to one gives the identity array. The trivial group embeds, and a cyclic group of order two embeds by changing the constant sign in one block with the common substitution held at X.",
+        "preparer": "site-publication-af9af1c512c003ab500ede6428de8fec552af193",
+        "reviewer": "site-review-fL4VGrYXQDKbpWmvippk2V7eKvw8h9ukhDsIPmPByKE",
+        "source_sha256": "1c80471f1183efb012317c9112e931569963781f7c3d2923101b35ef2e9a582c",
+        "target_digest": "54a82918ddc78e8dd53c520e6e87846345b1dbf1b37db8aee95a8016ab794a9d"
+      },
+      "source": {
+        "authors": [
+          "Tian-Xiao He"
+        ],
+        "locator": "Page 27, Section 6, Question 6.2, third subquestion on finite group embeddings.",
+        "path": "README.md",
+        "prior_credit": "Tian-Xiao He posed the embedding question and proved the fiber-product description of the group. The Trureturing contributors proved the complete finite group classification in Lean.",
+        "revision": "af9af1c512c003ab500ede6428de8fec552af193",
+        "sha256": "1c80471f1183efb012317c9112e931569963781f7c3d2923101b35ef2e9a582c"
+      },
+      "state": "ready",
+      "target_digest": "54a82918ddc78e8dd53c520e6e87846345b1dbf1b37db8aee95a8016ab794a9d"
     }
   }
 }
